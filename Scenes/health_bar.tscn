@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://k6tgbw1ij55p"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qdn07"]
+bg_color = Color(0.419153, 0.163739, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_becdn"]
+bg_color = Color(0.736396, 0.0685416, 0.176826, 1)
+
+[node name="ProgressBar" type="ProgressBar"]
+offset_right = 356.0
+offset_bottom = 27.0
+theme_override_styles/background = SubResource("StyleBoxFlat_qdn07")
+theme_override_styles/fill = SubResource("StyleBoxFlat_becdn")
+max_value = 10.0
+show_percentage = false

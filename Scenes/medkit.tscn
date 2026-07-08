@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://djyb60ju1oywe"]
+
+[ext_resource type="Texture2D" uid="uid://b5auh1tg5jvre" path="res://Scenes/Screenshot 2025-07-11 232711.png" id="1_7hg4a"]
+[ext_resource type="Script" uid="uid://cty0fe0wksk13" path="res://Script/medkit.gd" id="2_script"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22oi4"]
+atlas = ExtResource("1_7hg4a")
+region = Rect2(0, 0, 109, 107)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6guc2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_22oi4")
+}],
+"loop": true,
+"name": &"medkit",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_axhmu"]
+size = Vector2(98, 93)
+
+[node name="Medkit" type="Node2D"]
+script = ExtResource("2_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_6guc2")
+animation = &"medkit"
+
+[node name="PickedupArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickedupArea"]
+position = Vector2(-1, 1.5)
+shape = SubResource("RectangleShape2D_axhmu")

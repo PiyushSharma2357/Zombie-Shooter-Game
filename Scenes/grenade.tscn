@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://dgrenadetscn"]
+
+[ext_resource type="Script" uid="uid://bga7chexcaq0m" path="res://Script/grenade.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bmwovt0hw071j" path="res://Assets/Grenade.png" id="2_5rnft"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ft0g1"]
+atlas = ExtResource("2_5rnft")
+region = Rect2(0, 0, 484, 516)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_grenade"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ft0g1")
+}],
+"loop": true,
+"name": &"Grenade",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_grenade"]
+radius = 16.0
+
+[node name="Grenade" type="Node2D"]
+script = ExtResource("1_script")
+metadata/_edit_vertical_guides_ = [119805.0]
+metadata/_edit_horizontal_guides_ = [-24534.0]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.0985537, 0.100388)
+sprite_frames = SubResource("SpriteFrames_grenade")
+animation = &"Grenade"
+
+[node name="DetectorArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectorArea"]
+shape = SubResource("CircleShape2D_grenade")

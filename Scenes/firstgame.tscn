@@ -1,0 +1,54 @@
+[gd_scene load_steps=9 format=3 uid="uid://l3vh1ao2d3d6"]
+
+[ext_resource type="Script" uid="uid://dcomfgbrsy5ni" path="res://Script/main_scrip.gd" id="1_2g6ck"]
+[ext_resource type="PackedScene" uid="uid://cgapj1jaw1wsx" path="res://Scenes/enemy.tscn" id="2_ey67u"]
+[ext_resource type="Texture2D" uid="uid://c7ugvvgugbyoj" path="res://Assets/Free-City-Backgrounds-Pixel-Art4.png" id="3_jgvsk"]
+[ext_resource type="PackedScene" uid="uid://co4tkjkm6ssn" path="res://Scenes/player.tscn" id="4_bv4tm"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ushg8"]
+distance = -324.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g1rtu"]
+texture = ExtResource("3_jgvsk")
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g1rtu"]
+normal = Vector2(-0.999147, 0.0412871)
+distance = -561.595
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bfkdv"]
+normal = Vector2(0.999854, 0.0170915)
+distance = -575.617
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_2g6ck")
+enemy_scene = ExtResource("2_ey67u")
+metadata/_edit_horizontal_guides_ = [-132.0]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("WorldBoundaryShape2D_ushg8")
+
+[node name="Panel" type="Panel" parent="StaticBody2D"]
+offset_left = -597.0
+offset_top = -397.0
+offset_right = 605.0
+offset_bottom = 397.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_g1rtu")
+
+[node name="Playr" parent="StaticBody2D/Panel" instance=ExtResource("4_bv4tm")]
+position = Vector2(566, 652)
+
+[node name="CollisionShape2D(right)" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("WorldBoundaryShape2D_g1rtu")
+
+[node name="CollisionShape2D(left)" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("WorldBoundaryShape2D_bfkdv")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(3, 0)
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

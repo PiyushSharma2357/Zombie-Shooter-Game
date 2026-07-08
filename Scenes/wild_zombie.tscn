@@ -1,0 +1,128 @@
+[gd_scene load_steps=17 format=3 uid="uid://bqns6rvfb0ge7"]
+
+[ext_resource type="Script" uid="uid://efmk2acetux6" path="res://Script/wild_zombie.gd" id="1_wild"]
+[ext_resource type="Texture2D" uid="uid://drkuqwu8vs805" path="res://Assets/Zombie Assets/Wild Zombie/Attack_1.png" id="2_wild"]
+[ext_resource type="Texture2D" uid="uid://cvn7oupk51te1" path="res://Assets/Zombie Assets/Wild Zombie/Jump.png" id="3_rfr2m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4gyqm"]
+size = Vector2(43.875, 64.625)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1ltt"]
+atlas = ExtResource("2_wild")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxifv"]
+atlas = ExtResource("2_wild")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwjut"]
+atlas = ExtResource("2_wild")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0g06"]
+atlas = ExtResource("2_wild")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ar8e5"]
+atlas = ExtResource("2_wild")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tev5e"]
+atlas = ExtResource("3_rfr2m")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p34o8"]
+atlas = ExtResource("3_rfr2m")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ku1a"]
+atlas = ExtResource("3_rfr2m")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_knkgd"]
+atlas = ExtResource("3_rfr2m")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycxjp"]
+atlas = ExtResource("3_rfr2m")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8eaya"]
+atlas = ExtResource("3_rfr2m")
+region = Rect2(480, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e1ltt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1ltt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dxifv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pwjut")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n0g06")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ar8e5")
+}],
+"loop": true,
+"name": &"Attack01",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tev5e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p34o8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ku1a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_knkgd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ycxjp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8eaya")
+}],
+"loop": true,
+"name": &"Jump",
+"speed": 5.0
+}]
+
+[node name="WildZombie" type="Area2D" groups=["Enemy"]]
+script = ExtResource("1_wild")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+texture_filter = 1
+position = Vector2(5.0625, -34.6875)
+shape = SubResource("RectangleShape2D_4gyqm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(5, -78)
+scale = Vector2(1.59831, 1.58659)
+sprite_frames = SubResource("SpriteFrames_e1ltt")
+animation = &"Jump"
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+position = Vector2(39, -5)
+target_position = Vector2(906, -1)
+collision_mask = 2
+
+[node name="RayCast2D2" type="RayCast2D" parent="."]
+position = Vector2(-37, -5)
+rotation = -3.14159
+target_position = Vector2(1039, -0.00263405)
+collision_mask = 2
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
